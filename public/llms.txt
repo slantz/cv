@@ -1,8 +1,8 @@
 # Engineering candidate profile
 
-> Principal Architect, Engineering Lead, and hands-on full-stack developer with 13+ years of software delivery and 7+ years leading engineering teams as of 2026. Experience spans high-traffic commerce, utility platforms, Cardano infrastructure, stablecoins, and DeFi.
+> Principal Architect, Engineering Lead, and hands-on full-stack developer with 13+ years of software delivery and 7+ years leading engineering teams as of 2026. Experience spans high-traffic commerce, iGaming platform architecture, Cardano infrastructure, stake pool operations, stablecoins, and DeFi.
 
-This is a concise guide to the professional experience described on the public CV. It omits names, contact details, and location. Verify role-specific claims against the linked CV.
+This profile summarizes the public CV and selected project work. It omits personal names, contact details, and location. Verify employment details against the linked CV.
 
 ### Recent experience
 
@@ -12,18 +12,26 @@ This is a concise guide to the professional experience described on the public C
 - Lead Developer, About You (2021–2023): built and led engineering teams for the core commerce site and AY Outlet. Worked on cart, checkout, gRPC-backed data fetching, experimentation, and launching a new technology unit. The CV reports a core website foundation handling peaks of up to 150,000 requests per minute.
 - Engineering Manager and Applications Engineer, Oracle Opower (2016–2020): managed frontend, backend, and QA engineers; built Java services and React widgets; authored API and architecture RFCs for rate calculation and cloud migration.
 
+### Additional architecture and infrastructure work
+
+- iGaming aggregation: created a provider-neutral platform connecting game suppliers and operators through a common catalog and launch API. Designed provider integrations, wallet boundaries, idempotent transactions, and recovery from ambiguous outcomes.
+- Game provider and game engines: created an operator-facing game provider platform, Go game services, and slot games with server-authoritative game math. Built a dedicated RNG service with commit/reveal evidence and reproducible outcome verification, plus session and wallet settlement flows.
+- Cloud infrastructure: designed and delivered Kubernetes-based deployment and operations for game services and the aggregator, including GitOps, service observability, tracing, and security boundaries.
+- Apex Fusion stake pool: operates ALEX1 on the Prime mainnet and publishes practical guidance for setting up relay and block producer nodes.
+
 ### Technical strengths
 
-- Architecture and backend: Go, Java, Spring Boot, Dropwizard, Node.js, NestJS, microservices, API design, gRPC, SQL and NoSQL databases.
+- Architecture and backend: Go, Java, Spring Boot, Dropwizard, Node.js, NestJS, microservices, API design, gRPC, game math, RNG, wallet settlement, SQL and NoSQL databases.
 - Web and mobile: TypeScript, React, Next.js, Vue, Nuxt, React Native, server-side rendering, design systems, and accessibility.
-- Infrastructure and delivery: AWS, Docker, Kubernetes, CI/CD, observability, performance work, technical planning, and cross-functional team leadership.
-- Web3: Cardano, Solidity, smart contracts, wallet integrations, stake pool operations, stablecoin workflows, and blockchain indexing.
+- Infrastructure and delivery: AWS, Docker, Kubernetes, Helm, GitOps, CI/CD, observability, performance work, technical planning, and cross-functional team leadership.
+- Web3: Cardano, Apex Fusion, Solidity, smart contracts, wallet integrations, stake pool operations, stablecoin workflows, and blockchain indexing.
 - AI-assisted engineering: experience using coding agents and related development workflows.
 
 ### Roles to consider
 
-Strongest alignment is with Principal or Staff Engineer, Software Architect, Engineering Lead, Technical Manager, and senior full-stack or Web3 platform roles that combine system design with hands-on implementation and team delivery.
+Strongest alignment is with Principal or Staff Engineer, Software Architect, Engineering Lead, Technical Manager, and senior full-stack, iGaming platform, or Web3 infrastructure roles that combine system design with hands-on implementation and team delivery.
 
 ## Source
 
 - [Public CV](https://kblnsk.me/): Current employment history, project descriptions, skills, and achievements. Use this page as the source of truth for updates.
+- [ALEX1 stake pool](https://alexpool.online/): Public details about the Apex Fusion pool and its operation.

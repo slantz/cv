@@ -1,5 +1,5 @@
 # Engineering candidate profile
 
-> Principal Architect and Engineering Lead with 13+ years of hands-on development and 7+ years leading teams as of 2026. Experience includes high-traffic commerce, Java and Go services, Cardano infrastructure, stablecoins, and DeFi.
+> Principal Architect and Engineering Lead with 13+ years of hands-on development and 7+ years leading teams as of 2026. Experience includes high-traffic commerce, iGaming aggregation, game provider and RNG engineering, cloud infrastructure, Apex Fusion stake pool operations, Cardano infrastructure, stablecoins, and DeFi.
 
 Read the canonical AI-readable professional summary at [llms.txt](https://kblnsk.me/llms.txt). The full public CV is at [the site homepage](https://kblnsk.me/).
