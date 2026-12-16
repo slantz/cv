@@ -18,17 +18,21 @@ interface Props {
 export function HeroSection(props: Props) {
   const {trackButtonClick} = useTracking();
   const [isContactFormOpen, setIsContactFormOpen] = useState(false)
+  const [intro, ...details] = parseTemplateDescriptionWithDates(props.description).split(/\n\s*\n/)
 
   return (
     <section className="max-w-5xl mx-auto mb-24 flex flex-col md:flex-row items-center gap-8 md:gap-12">
       <Avatar />
-      <div className="w-full md:w-1/2 text-center md:text-left">
-        <h2 className="font-orbitron text-3xl md:text-4xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500 leading-tight">
+      <div className="flex w-full flex-col gap-5 text-center md:w-1/2 md:text-left">
+        <h2 className="font-orbitron text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500 leading-tight">
           {props.title}
         </h2>
-        <p className="text-md text-gray-300 mb-8 leading-relaxed">
-          {parseTemplateDescriptionWithDates(props.description)}
-        </p>
+        <p className="text-gray-300 leading-relaxed">{intro}</p>
+        {details.map((paragraph) => (
+          <p key={paragraph} className="order-last text-gray-300 leading-relaxed md:order-none">
+            {paragraph}
+          </p>
+        ))}
         <motion.div
           initial={{opacity: 0, y: 20}}
           animate={{opacity: 1, y: 0}}

@@ -1,0 +1,32 @@
+.neon {
+  filter: drop-shadow(0 0 2px currentColor) drop-shadow(0 0 6px currentColor);
+}
+
+.trace {
+  opacity: 0;
+  stroke-dasharray: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trace {
+    animation: trace 5s ease-in-out infinite;
+  }
+}
+
+@keyframes trace {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  16% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  32%, 100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}

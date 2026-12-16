@@ -1,29 +1,30 @@
 # Engineering candidate profile
 
-> CTO, Principal Architect, Engineering Lead, and hands-on full-stack developer with 13+ years of software delivery and 7+ years leading engineering teams as of 2026. Experience spans high-traffic commerce, iGaming platform architecture, Cardano infrastructure, stake pool operations, stablecoins, and DeFi.
+> CTO and software architect with 13+ years in full-stack development and 7+ years leading and mentoring teams as of 2026. Designed an iGaming platform, built its verifiable RNG engine, and developed its game math. Led delivery of Cardano Spot in five months and the USDA stablecoin MVP in four. Built AY Outlet with one other developer, helped scale aboutyou.de to 150,000 requests per minute, and worked on Oracle Opower’s rate engine.
 
 This profile summarizes the public CV and selected project work. It omits personal names, contact details, and location. Verify employment details against the linked CV.
 
 ### Recent experience
 
-- Chief Technology Officer, confidential iGaming company (Oct 2025–present): leads architecture and hands-on development of original games, a game provider, a verifiable RNG engine, and a multi-provider aggregator. Owns cloud infrastructure, provider integrations, and technical strategy, and works with the CEO on client and supplier discussions.
+- Chief Technology Officer, confidential iGaming company (Oct 2025–present): leads architecture and hands-on development of original games, an operator-facing game provider, a verifiable RNG engine, and a multi-provider aggregator. Developed the mathematical models for the games, checked the formulas by hand, and ran Monte Carlo simulations to test the models’ predictions. Owns the Go services, cloud infrastructure, provider integrations, and technical strategy. Works with the CEO on client and supplier negotiations.
 - Principal Architect, Cardano-based neobank (Apr–Sep 2026): designed and implemented Cardano on-ramp and off-ramp functionality for fiat payment and digital asset flows.
 - Principal Architect, Emurgo and SecondSwap (Jan–Apr 2026): led architecture and hands-on development of a DeFi platform for trading locked and vested tokens using Vue.js, Nuxt 3, NestJS services, and Solidity smart contracts.
 - Principal Architect, Emurgo (Jul 2024–Jan 2026): led architecture and delivery of the USDA stablecoin MVP and a Cardano rewards calculation service that reconstructs historical chain state for queryable reward data. The CV reports delivery of the stablecoin MVP in four months.
 - Technical Manager, Emurgo (2023–2024): led Cardano Spot across frontend, backend, AWS infrastructure, and delivery. The CV describes a web platform and mobile app delivered in five months.
-- Lead Developer, About You (2021–2023): built and led engineering teams for the core commerce site and AY Outlet. Worked on cart, checkout, gRPC-backed data fetching, experimentation, and launching a new technology unit. The CV reports a core website foundation handling peaks of up to 150,000 requests per minute.
+- Lead Developer, About You (2021–2023): formed and led the cart and checkout team. Helped build the React and gRPC foundation for aboutyou.de, which handled peaks of 150,000 requests per minute. Built aboutyou-outlet.de from scratch with one other developer and planned the roadmap with marketing and business development.
 - Engineering Manager and Applications Engineer, Oracle Opower (2016–2020): managed frontend, backend, and QA engineers; built Java services and React widgets; authored API and architecture RFCs for rate calculation and cloud migration.
 
 ### Additional architecture and infrastructure work
 
 - iGaming aggregation: created a provider-neutral platform connecting game suppliers and operators through a common catalog and launch API. Designed provider integrations, wallet boundaries, idempotent transactions, and recovery from ambiguous outcomes.
-- Game provider and game engines: created an operator-facing game provider platform, Go game services, and slot games with server-authoritative game math. Built a dedicated RNG service with commit/reveal evidence and reproducible outcome verification, plus session and wallet settlement flows.
+- Game provider and game engines: designed and built an operator-facing platform with Go services and slot game engines that calculate outcomes on the server. Developed deterministic game math and tested the models with Monte Carlo simulations. Built a dedicated random number generator (RNG) service with commit/reveal evidence for reproducible outcome verification, secure game sessions, and wallet settlement with recovery for uncertain outcomes.
 - Cloud infrastructure: designed and delivered Kubernetes-based deployment and operations for game services and the aggregator, including GitOps, service observability, tracing, and security boundaries.
 - Apex Fusion stake pool: operates ALEX1 on the Prime mainnet and publishes practical guidance for setting up relay and block producer nodes.
 
 ### Technical strengths
 
-- Architecture and backend: Go, Java, Spring Boot, Dropwizard, Node.js, NestJS, microservices, API design, gRPC, game math, RNG, wallet settlement, SQL and NoSQL databases.
+- Architecture and backend: Go, Java, Spring Boot, Dropwizard, Node.js, NestJS, microservices, API design, gRPC, wallet settlement, SQL and NoSQL databases.
+- iGaming: platform architecture, provider aggregation, game engines, verifiable RNG, game mathematics, formula verification, and Monte Carlo simulation.
 - Web and mobile: TypeScript, React, Next.js, Vue, Nuxt, React Native, server-side rendering, design systems, and accessibility.
 - Infrastructure and delivery: AWS, Docker, Kubernetes, Helm, GitOps, CI/CD, observability, performance work, technical planning, and cross-functional team leadership.
 - Web3: Cardano, Apex Fusion, Solidity, smart contracts, wallet integrations, stake pool operations, stablecoin workflows, and blockchain indexing.

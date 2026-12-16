@@ -17,7 +17,7 @@ export function Header(props: HeaderProps) {
   const {trackButtonClick} = useTracking();
 
   return (
-    <header className="container mx-auto py-0 md:py-6 px-4 flex justify-between items-center relative z-10">
+    <header className="relative z-10 mx-auto flex max-w-[66rem] flex-col items-center gap-3 px-4 pt-3 sm:flex-row sm:flex-wrap sm:justify-between sm:py-2">
       <Logo />
       <div className="flex items-center gap-4">
         <AuthButton />

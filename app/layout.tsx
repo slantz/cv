@@ -7,6 +7,7 @@ import GoogleAnalytics from "@/components/google-analytics"
 import AnalyticsConsent from "@/components/analytics-consent"
 import { Suspense } from "react"
 import { AuthProvider } from "@/components/auth-context"
+import { parseTemplateDescriptionWithDates } from "@/lib/utils"
 
 export const revalidate = 300; // 5 minutes
 
@@ -37,16 +38,25 @@ const robotoMono = Roboto_Mono({
   variable: '--font-roboto-mono',
 })
 
+const profileDescription = parseTemplateDescriptionWithDates(
+  "CTO and software architect with {{devExperienceYears}}+ years in full-stack development and {{manageExperienceYears}}+ leading teams. Designed an iGaming platform, built its verifiable RNG engine, and developed its game math. Led Cardano Spot and USDA at Emurgo. Built AY Outlet with one other developer, helped scale aboutyou.de to 150,000 requests per minute, and worked on Oracle Opower’s rate engine."
+)
+
 export const metadata: Metadata = {
   title: {
     default: "Alex | Senior Software Engineer & Engineering Leader",
     template: "%s | Alex | Senior Software Engineer & Engineering Leader"
   },
-  description:
-    "Engineering Lead & Full-Stack Developer with 12+ years of hands-on experience in JS/TS/Java and 6+ years leading teams. Delivered and scaled high-load systems including Cardano Spot, USDA, Opower, aboutyou.de, and AY Outlet. Led architecture, execution, and cross-functional mentoring. Deep expertise in microservices, SSR, blockchain infrastructure, and UI/UX systems. Active SPO in Apex Fusion Chain and contributor to Cardano ecosystem tools.",
+  description: profileDescription,
   keywords: [
     "Senior Software Engineer",
     "Engineering Leader",
+    "CTO",
+    "Software Architect",
+    "iGaming Platform Architecture",
+    "Game Mathematics",
+    "Random Number Generation",
+    "Monte Carlo Simulation",
     "Full-Stack Developer",
     "Frontend Developer",
     "Web3 Developer",
@@ -56,12 +66,20 @@ export const metadata: Metadata = {
     "JavaScript",
     "TypeScript",
     "Java",
+    "Go",
+    "Microservices",
+    "Server-Side Rendering",
+    "UI/UX",
+    "Blockchain Infrastructure",
     "AWS",
     "Docker",
     "React",
     "Vue.js",
     "Next.js",
     "Cardano Spot",
+    "Oracle Opower",
+    "aboutyou.de",
+    "aboutyou-outlet.de",
     "APEX Fusion SPO",
     "USDA Stablecoin",
     "AboutYou Outlet",
@@ -72,8 +90,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Alex | Senior Software Engineer & Engineering Leader",
-    description:
-      "Engineering Lead with 12+ years in full-stack development and 6+ years leading teams. Specialized in Web3, blockchain, and scalable systems architecture.",
+    description: profileDescription,
     type: "website",
     url: "https://kblnsk.me/",
     images: [
@@ -88,8 +105,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Alex | Senior Software Engineer & Engineering Leader",
-    description:
-      "Engineering Lead with 12+ years in full-stack development and 6+ years leading teams. Specialized in Web3, blockchain, and scalable systems architecture.",
+    description: profileDescription,
     images: ["https://kblnsk.me/seo_1200x630.webp"],
   },
 };
