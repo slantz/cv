@@ -31,10 +31,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "User not found" }, { status: 404 })
     }
 
-    const githubId = user.providerData.find(p => p.providerId === "github.com")?.uid
-    const isAdmin =
-      githubId === process.env.ALLOWED_GITHUB_ID ||
-      (await isAuthorizedAdmin(decodedClaims.uid))
+    const isAdmin = await isAuthorizedAdmin(decodedClaims.uid)
 
     // Return the user data and admin status
     return NextResponse.json({

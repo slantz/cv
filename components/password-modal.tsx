@@ -13,7 +13,7 @@ import { event } from "@/lib/analytics"
 interface PasswordModalProps {
   isOpen: boolean
   onClose: () => void
-  onSuccess: (inputPassword: string) => void
+  onSuccess: (file: Blob) => void
 }
 
 export function PasswordModal({ isOpen, onClose, onSuccess }: PasswordModalProps) {
@@ -34,15 +34,14 @@ export function PasswordModal({ isOpen, onClose, onSuccess }: PasswordModalProps
     setError(null)
 
     try {
-      const res = await fetch("/api/cv/check-password", {
+      const res = await fetch("/api/cv/get-cv-file", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password: btoa(inputPassword) }),
+        body: JSON.stringify({ password: inputPassword }),
       })
 
-      const data = await res.json()
-
-      if (res.ok && data.success) {
+      if (res.ok) {
+        const file = await res.blob()
         setIsSuccess(true)
 
         event({
@@ -51,12 +50,12 @@ export function PasswordModal({ isOpen, onClose, onSuccess }: PasswordModalProps
           label: "CV Download Password Success",
         })
 
-        onSuccess(inputPassword)
+        onSuccess(file)
         onClose()
         setInputPassword("")
         setIsSuccess(false)
       } else {
-        setError(data.message || "Incorrect password. Please try again.")
+        setError("Incorrect password. Please try again.")
         event({
           action: "cv_password_failure",
           category: "authentication",

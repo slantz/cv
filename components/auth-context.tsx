@@ -6,6 +6,7 @@ import { createContext, useContext, useEffect, useState } from "react"
 import type { User } from "firebase/auth"
 import { auth } from "@/lib/firebase"
 import { onAuthStateChanged } from "firebase/auth"
+import { ensureServerSession } from "@/lib/auth-session"
 
 interface AuthContextType {
   user: User | null
@@ -25,42 +26,37 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isAdmin, setIsAdmin] = useState(false)
 
   useEffect(() => {
-    // Set up auth state observer
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      setUser(user)
+    if (!auth) {
+      setIsLoading(false)
+      return
+    }
 
-      // Check if user is an admin
-      if (user) {
-        try {
-          // Get the user's ID token
-          const idToken = await user.getIdToken(true)
+    let generation = 0
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      const currentGeneration = ++generation
+      setIsLoading(true)
+      setUser(currentUser)
+      setIsAdmin(false)
 
-          // Call the server to check if the user is an admin
-          const response = await fetch("/api/auth/check-admin", {
-            headers: {
-              Authorization: `Bearer ${idToken}`,
-            },
-          })
-
-          if (response.ok) {
-            const { isAdmin } = await response.json()
-            setIsAdmin(isAdmin)
-          } else {
-            setIsAdmin(false)
-          }
-        } catch (error) {
-          console.error("Error checking admin status:", error)
-          setIsAdmin(false)
-        }
-      } else {
-        setIsAdmin(false)
+      if (!currentUser) {
+        setIsLoading(false)
+        return
       }
 
-      setIsLoading(false)
+      try {
+        const session = await ensureServerSession(currentUser)
+        if (currentGeneration === generation) setIsAdmin(session.isAdmin)
+      } catch (error) {
+        console.error("Error checking admin session:", error)
+      } finally {
+        if (currentGeneration === generation) setIsLoading(false)
+      }
     })
 
-    // Clean up observer on unmount
-    return () => unsubscribe()
+    return () => {
+      generation++
+      unsubscribe()
+    }
   }, [])
 
   return <AuthContext.Provider value={{ user, isLoading, isAdmin }}>{children}</AuthContext.Provider>

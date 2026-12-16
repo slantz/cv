@@ -7,7 +7,6 @@ import {HeroSection} from "@/components/ui/hero-section";
 import {EssaySection} from "@/components/essay-section";
 import {AdminLoginModalTrigger} from "@/components/admin-login-modal-trigger";
 import {SkillsLangContactSection} from "@/components/skills-lang-contact-section";
-import {PageView} from "@/components/page-view";
 import {fetchCVDocuments} from "@/lib/fetch-cv-documents";
 import {parseTemplateDescriptionWithDates} from "@/lib/utils";
 
@@ -32,10 +31,9 @@ export default async function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(schemaOrgJsonLd(about.description)),
+          __html: JSON.stringify(schemaOrgJsonLd(about.description)).replace(/</g, "\\u003c"),
         }}
       />
-      <PageView />
       <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 text-gray-900 dark:text-white relative overflow-hidden">
         <KeyboardShortcuts />
         <AnimatedBackground />

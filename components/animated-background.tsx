@@ -8,6 +8,7 @@ export function AnimatedBackground() {
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
+    const surface: HTMLCanvasElement = canvas
 
     const ctx = canvas.getContext("2d")
     if (!ctx) return
@@ -31,8 +32,8 @@ export function AnimatedBackground() {
       color: string
 
       constructor() {
-        this.x = Math.random() * canvas.width
-        this.y = Math.random() * canvas.height
+        this.x = Math.random() * surface.width
+        this.y = Math.random() * surface.height
         this.size = Math.random() * 2 + 0.5
         this.speedX = Math.random() * 0.5 - 0.25
         this.speedY = Math.random() * 0.5 - 0.25
@@ -51,10 +52,10 @@ export function AnimatedBackground() {
         this.y += this.speedY
 
         // Wrap around edges
-        if (this.x > canvas.width) this.x = 0
-        else if (this.x < 0) this.x = canvas.width
-        if (this.y > canvas.height) this.y = 0
-        else if (this.y < 0) this.y = canvas.height
+        if (this.x > surface.width) this.x = 0
+        else if (this.x < 0) this.x = surface.width
+        if (this.y > surface.height) this.y = 0
+        else if (this.y < 0) this.y = surface.height
       }
 
       draw() {

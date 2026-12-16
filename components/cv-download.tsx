@@ -26,29 +26,10 @@ export function CVDownload({ className }: CVDownloadProps) {
     setIsModalOpen(false)
   }
 
-  const handleDownloadSuccess = async (inputPassword: string) => {
+  const handleDownloadSuccess = (blob: Blob) => {
     try {
-      const res = await fetch(`/api/cv/get-cv-file?key=${btoa(encodeURIComponent(inputPassword))}`)
-
-      if (!res.ok) {
-        console.error("CV download failed")
-        event({
-          action: "cv_download_failure",
-          category: "server",
-          label: "/api/cv/get-cv-file error",
-        })
-        return
-      }
-
-      const blob = await res.blob()
       const url = window.URL.createObjectURL(blob)
 
-      // Force download of the CV as a file with a meaningful name.
-      // Alternatives:
-      // - To open in a new tab without download: use `window.open(url, "_blank")` (shows blob URL, no filename)
-      // - To use native browser download with correct filename: redirect to a signed Firebase Storage URL (exposes bucket URL temporarily),
-      //   but in here we can set Content-Disposition": `attachment; filename=" from server and it will be used,
-      //   otherwise now I need to expose filename as a public variable
       const a = document.createElement("a")
       a.href = url
       a.download = process.env.NEXT_PUBLIC_CV_FILE_DOWNLOAD_NAME || 'cv'

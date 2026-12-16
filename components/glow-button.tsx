@@ -1,10 +1,11 @@
 "use client"
 
-import { type ButtonHTMLAttributes, forwardRef } from "react"
+import { forwardRef, type ReactNode } from "react"
 import { cn } from "@/lib/utils"
-import { motion } from "framer-motion"
+import { motion, type HTMLMotionProps } from "framer-motion"
 
-interface GlowButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface GlowButtonProps extends Omit<HTMLMotionProps<"button">, "children"> {
+  children?: ReactNode
   glowColor?: string
   variant?: "primary" | "secondary"
 }

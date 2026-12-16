@@ -1,17 +1,30 @@
 import { type NextRequest, NextResponse } from "next/server"
 import {getAdminStorage} from "@/lib/firebase-admin"
+import { createHash, timingSafeEqual } from "node:crypto"
+import { Readable } from "node:stream"
+import { readLimitedJson } from "@/lib/read-limited-json"
 
-export async function GET(req: NextRequest) {
-  const {searchParams} = new URL(req.url)
-  const inputPassword = Buffer.from(searchParams.get("key") ?? 'bm8gcGFzcw==', 'base64').toString('utf8')
-  const CV_FILE_PATH = process.env.CV_FILE_PATH
+export async function POST(req: NextRequest) {
+  const body = await readLimitedJson(req, 1024)
+  if (body.error) return NextResponse.json({ success: false, message: body.error }, { status: body.status })
+  const inputPassword = body.value && typeof body.value === "object" && "password" in body.value
+    ? body.value.password : undefined
 
-  if (!CV_FILE_PATH) {
-    return NextResponse.json({ success: false, message: "Alex has forgotten to set up the file path, no idea where to download it from" }, { status: 418 })
+  const expectedPassword = process.env.CV_PASSWORD
+
+  if (typeof inputPassword !== "string" || !inputPassword || inputPassword.length > 256 || !expectedPassword) {
+    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401, headers: { "Cache-Control": "no-store" } })
   }
 
-  if (!inputPassword || inputPassword !== process.env.CV_PASSWORD) {
-    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 })
+  const actualHash = createHash("sha256").update(inputPassword).digest()
+  const expectedHash = createHash("sha256").update(expectedPassword).digest()
+  if (!timingSafeEqual(actualHash, expectedHash)) {
+    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401, headers: { "Cache-Control": "no-store" } })
+  }
+
+  const CV_FILE_PATH = process.env.CV_FILE_PATH
+  if (!CV_FILE_PATH) {
+    return NextResponse.json({ success: false, message: "CV unavailable" }, { status: 500 })
   }
 
   const storage = getAdminStorage()
@@ -27,12 +40,12 @@ export async function GET(req: NextRequest) {
     const [metadata] = await file.getMetadata()
     const stream = file.createReadStream()
 
-    return new NextResponse(stream as any, {
+    return new NextResponse(Readable.toWeb(stream) as ReadableStream<Uint8Array>, {
       status: 200,
       headers: {
         "Content-Type": metadata.contentType || "application/pdf",
         "Content-Disposition": `attachment; filename="${encodeURIComponent(metadata.name || process.env.CV_FILE_DOWNLOAD_NAME || 'cv')}"`,
-        "Cache-Control": "no-cache",
+        "Cache-Control": "private, no-store",
       },
     })
   } catch (error) {

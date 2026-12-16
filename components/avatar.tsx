@@ -26,7 +26,7 @@ export function Avatar() {
       });
 
       // Register function methods to be used outside the useEffect
-      scope.add('rotateLogo', (i) => {
+      scope?.add('rotateLogo', (i) => {
         animate('#logo-anim', {
           rotate: i * 360,
           ease: 'out(4)',

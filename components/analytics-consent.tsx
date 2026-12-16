@@ -24,9 +24,7 @@ export default function AnalyticsConsent() {
   const acceptConsent = () => {
     localStorage.setItem("analytics-consent", "true")
     setShowConsent(false)
-
-    // Reload the page to activate analytics after consent
-    window.location.reload()
+    window.dispatchEvent(new Event("analytics-consent-changed"))
   }
 
   const declineConsent = () => {

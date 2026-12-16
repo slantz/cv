@@ -109,7 +109,7 @@ export async function isAuthorizedAdmin(uid: string) {
     const githubUID = firebaseUser.providerData.find(p => p.providerId === "github.com")?.uid
 
     // First check if the user's UID matches the allowed GitHub ID
-    if (process.env.ALLOWED_GITHUB_ID === githubUID) {
+    if (githubUID && process.env.ALLOWED_GITHUB_ID && process.env.ALLOWED_GITHUB_ID === githubUID) {
       return true
     }
 

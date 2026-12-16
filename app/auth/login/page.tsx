@@ -7,33 +7,39 @@ import { useRouter, useSearchParams } from "next/navigation"
 import { Github, ArrowLeft, AlertCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
+import { ensureServerSession } from "@/lib/auth-session"
 
 export default function Login() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const { user, isAdmin } = useAuth()
+  const { user, isAdmin, isLoading: isAuthLoading } = useAuth()
   const router = useRouter()
   const searchParams = useSearchParams()
-  const from = searchParams?.get("from") || "/owner"
+  const requestedFrom = searchParams?.get("from") || "/owner"
+  const from = requestedFrom === "/owner/contact-messages" ? requestedFrom : "/owner"
 
   useEffect(() => {
-    // If user is already logged in and is an admin, redirect to the requested page
-    if (user && isAdmin) {
-      const timeout = setTimeout(() => {
-        router.push(from)
-      }, 300)
+    if (!user || !isAdmin || isAuthLoading) return
 
-      return () => clearTimeout(timeout)
+    let cancelled = false
+    const restore = async () => {
+      try {
+        const session = await ensureServerSession(user)
+        if (!cancelled && session.isAdmin) router.replace(from)
+      } catch {
+        if (!cancelled) setError("Your session could not be restored. Please sign in again.")
+      }
     }
-  }, [user, isAdmin, router, from])
+    void restore()
+    return () => { cancelled = true }
+  }, [user, isAdmin, isAuthLoading, router, from])
 
   const handleSignIn = async () => {
     setIsLoading(true)
     setError(null)
 
     try {
-      const user = await signInWithGitHub()
-      // The auth context will handle checking if the user is an admin
+      await signInWithGitHub()
     } catch (error: any) {
       console.error("Login error:", error)
 
