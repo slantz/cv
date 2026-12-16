@@ -39,7 +39,14 @@ const robotoMono = Roboto_Mono({
 })
 
 const profileDescription = parseTemplateDescriptionWithDates(
-  "CTO and software architect with {{devExperienceYears}}+ years in full-stack development and {{manageExperienceYears}}+ leading teams. Designed an iGaming platform, built its verifiable RNG engine, and developed its game math. Led Cardano Spot and USDA at Emurgo. Built AY Outlet with one other developer, helped scale aboutyou.de to 150,000 requests per minute, and worked on Oracle Opower’s rate engine."
+  [
+    "I’m a CTO and software architect with {{devExperienceYears}}+ years in full-stack development (Go, Java, JS/TS) and {{manageExperienceYears}}+ leading and mentoring teams.",
+    "I designed an iGaming platform, built its verifiable RNG engine, and developed its game math.",
+    "At Emurgo, I led delivery of Cardano Spot in 5 months and the USDA stablecoin MVP in 4.",
+    "I built AY Outlet with one other developer, helped scale aboutyou.de to 150k requests/min, and worked on Oracle Opower’s rate engine.",
+    "I work across microservices, SSR, UI/UX, and blockchain infrastructure.",
+    "I run an Apex Fusion stake pool and contribute to Cardano tools.",
+  ].join(" ")
 )
 
 export const metadata: Metadata = {

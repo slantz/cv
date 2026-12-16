@@ -21,7 +21,7 @@ export function HeroSection(props: Props) {
   const [intro, ...details] = parseTemplateDescriptionWithDates(props.description).split(/\n\s*\n/)
 
   return (
-    <section className="max-w-5xl mx-auto mb-24 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+    <section className="max-w-5xl mx-auto mb-8 md:mb-24 flex flex-col md:flex-row items-center gap-8 md:gap-12">
       <Avatar />
       <div className="flex w-full flex-col gap-5 text-center md:w-1/2 md:text-left">
         <h2 className="font-orbitron text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500 leading-tight">
