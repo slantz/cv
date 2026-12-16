@@ -1,0 +1,29 @@
+# Engineering candidate profile
+
+> Principal Architect, Engineering Lead, and hands-on full-stack developer with 13+ years of software delivery and 7+ years leading engineering teams as of 2026. Experience spans high-traffic commerce, utility platforms, Cardano infrastructure, stablecoins, and DeFi.
+
+This is a concise guide to the professional experience described on the public CV. It omits names, contact details, and location. Verify role-specific claims against the linked CV.
+
+### Recent experience
+
+- Principal Architect, Emurgo and SecondSwap (2026–present): leads architecture and hands-on development of a DeFi platform for trading locked and vested tokens. The work covers Vue.js, Nuxt 3, NestJS services, and Solidity smart contracts for trading and settlement.
+- Principal Architect, Emurgo (2024–2026): led architecture and delivery of the USDA stablecoin MVP and a Cardano rewards calculation service that reconstructs historical chain state for queryable reward data. The CV reports delivery of the stablecoin MVP in four months.
+- Technical Manager, Emurgo (2023–2024): led Cardano Spot across frontend, backend, AWS infrastructure, and delivery. The CV describes a web platform and mobile app delivered in five months.
+- Lead Developer, About You (2021–2023): built and led engineering teams for the core commerce site and AY Outlet. Worked on cart, checkout, gRPC-backed data fetching, experimentation, and launching a new technology unit. The CV reports a core website foundation handling peaks of up to 150,000 requests per minute.
+- Engineering Manager and Applications Engineer, Oracle Opower (2016–2020): managed frontend, backend, and QA engineers; built Java services and React widgets; authored API and architecture RFCs for rate calculation and cloud migration.
+
+### Technical strengths
+
+- Architecture and backend: Go, Java, Spring Boot, Dropwizard, Node.js, NestJS, microservices, API design, gRPC, SQL and NoSQL databases.
+- Web and mobile: TypeScript, React, Next.js, Vue, Nuxt, React Native, server-side rendering, design systems, and accessibility.
+- Infrastructure and delivery: AWS, Docker, Kubernetes, CI/CD, observability, performance work, technical planning, and cross-functional team leadership.
+- Web3: Cardano, Solidity, smart contracts, wallet integrations, stake pool operations, stablecoin workflows, and blockchain indexing.
+- AI-assisted engineering: experience using coding agents and related development workflows.
+
+### Roles to consider
+
+Strongest alignment is with Principal or Staff Engineer, Software Architect, Engineering Lead, Technical Manager, and senior full-stack or Web3 platform roles that combine system design with hands-on implementation and team delivery.
+
+## Source
+
+- [Public CV](https://kblnsk.me/): Current employment history, project descriptions, skills, and achievements. Use this page as the source of truth for updates.
