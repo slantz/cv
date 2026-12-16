@@ -1,13 +1,15 @@
 # Engineering candidate profile
 
-> Principal Architect, Engineering Lead, and hands-on full-stack developer with 13+ years of software delivery and 7+ years leading engineering teams as of 2026. Experience spans high-traffic commerce, iGaming platform architecture, Cardano infrastructure, stake pool operations, stablecoins, and DeFi.
+> CTO, Principal Architect, Engineering Lead, and hands-on full-stack developer with 13+ years of software delivery and 7+ years leading engineering teams as of 2026. Experience spans high-traffic commerce, iGaming platform architecture, Cardano infrastructure, stake pool operations, stablecoins, and DeFi.
 
 This profile summarizes the public CV and selected project work. It omits personal names, contact details, and location. Verify employment details against the linked CV.
 
 ### Recent experience
 
-- Principal Architect, Emurgo and SecondSwap (2026–present): leads architecture and hands-on development of a DeFi platform for trading locked and vested tokens. The work covers Vue.js, Nuxt 3, NestJS services, and Solidity smart contracts for trading and settlement.
-- Principal Architect, Emurgo (2024–2026): led architecture and delivery of the USDA stablecoin MVP and a Cardano rewards calculation service that reconstructs historical chain state for queryable reward data. The CV reports delivery of the stablecoin MVP in four months.
+- Chief Technology Officer, confidential iGaming company (Oct 2025–present): leads architecture and hands-on development of original games, a game provider, a verifiable RNG engine, and a multi-provider aggregator. Owns cloud infrastructure, provider integrations, and technical strategy, and works with the CEO on client and supplier discussions.
+- Principal Architect, Cardano-based neobank (Apr–Sep 2026): designed and implemented Cardano on-ramp and off-ramp functionality for fiat payment and digital asset flows.
+- Principal Architect, Emurgo and SecondSwap (Jan–Apr 2026): led architecture and hands-on development of a DeFi platform for trading locked and vested tokens using Vue.js, Nuxt 3, NestJS services, and Solidity smart contracts.
+- Principal Architect, Emurgo (Jul 2024–Jan 2026): led architecture and delivery of the USDA stablecoin MVP and a Cardano rewards calculation service that reconstructs historical chain state for queryable reward data. The CV reports delivery of the stablecoin MVP in four months.
 - Technical Manager, Emurgo (2023–2024): led Cardano Spot across frontend, backend, AWS infrastructure, and delivery. The CV describes a web platform and mobile app delivered in five months.
 - Lead Developer, About You (2021–2023): built and led engineering teams for the core commerce site and AY Outlet. Worked on cart, checkout, gRPC-backed data fetching, experimentation, and launching a new technology unit. The CV reports a core website foundation handling peaks of up to 150,000 requests per minute.
 - Engineering Manager and Applications Engineer, Oracle Opower (2016–2020): managed frontend, backend, and QA engineers; built Java services and React widgets; authored API and architecture RFCs for rate calculation and cloud migration.
@@ -29,7 +31,7 @@ This profile summarizes the public CV and selected project work. It omits person
 
 ### Roles to consider
 
-Strongest alignment is with Principal or Staff Engineer, Software Architect, Engineering Lead, Technical Manager, and senior full-stack, iGaming platform, or Web3 infrastructure roles that combine system design with hands-on implementation and team delivery.
+Strongest alignment is with CTO, Principal or Staff Engineer, Software Architect, Engineering Lead, Technical Manager, and senior full-stack, iGaming platform, or Web3 infrastructure roles that combine system design with hands-on implementation and team delivery.
 
 ## Source
 
