@@ -81,12 +81,28 @@ export interface AboutSection {
   title: string;
   description: string;
   subtitle: AboutSubTitle;
-  achievements: Array<{text: string}>;
+  achievements: Array<{text: string; icon?: AchievementIcon}>;
   contact: Array<Contact>;
   languages: Array<Language>;
   skills: Array<Skill>;
   social: Social
 }
+
+export type AchievementIcon =
+  | 'stake-pool'
+  | 'product-launch'
+  | 'team-leadership'
+  | 'api-architecture'
+  | 'accessibility'
+  | 'mobile-app'
+  | 'design-system'
+  | 'modernization'
+  | 'cardano-index'
+  | 'portfolio'
+  | 'game-provider'
+  | 'rng-platform'
+  | 'aggregator'
+  | 'partnerships';
 
 export interface EssaySection {
   // main titles

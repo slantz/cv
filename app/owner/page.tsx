@@ -156,7 +156,7 @@ export default function AdminPage() {
   │   ├── title: string
   │   ├── description: string
   │   ├── subtitle: { major, duration, years }
-  │   ├── achievements: Array<{ text: string }>
+  │   ├── achievements: Array<{ text: string, icon?: string }>
   │   ├── contact: Array<{ title, type, value, tracking?, link? }>
   │   ├── languages: Array<{ name, proficiency, level }>
   │   ├── skills: Array<{ key, order, level, details }>
