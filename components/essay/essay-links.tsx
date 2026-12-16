@@ -6,13 +6,21 @@ interface Props {
 }
 
 export function EssayLinks({links}: Props) {
-  if (!links) {
+  if (!Array.isArray(links)) {
+    return null;
+  }
+
+  const validLinks = links.filter((link) =>
+    link && typeof link.value === "string" && typeof link.link === "string"
+  );
+
+  if (validLinks.length === 0) {
     return null;
   }
 
   return (
     <ul className="mt-2 space-y-1 pl-2">
-      {links.map((url, index) => (
+      {validLinks.map((url, index) => (
         <li
           key={index}
         >

@@ -5,15 +5,25 @@ interface Props {
 }
 
 export function EssayHeadingProjects({projects}: Props) {
-  if (!projects) {
+  if (!Array.isArray(projects)) {
+    return null;
+  }
+
+  const validProjects = projects.filter((project) =>
+    project &&
+    typeof project.value === "string" &&
+    (project.type === "text" || (project.type === "link" && typeof project.link === "string"))
+  );
+
+  if (validProjects.length === 0) {
     return null;
   }
 
   return (
     <span>
       {" — "}
-      {projects.map((project, index) => {
-        const isLast = index === projects.length - 1;
+      {validProjects.map((project, index) => {
+        const isLast = index === validProjects.length - 1;
 
         const content =
           project.type === "text" ? (
