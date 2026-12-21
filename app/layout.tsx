@@ -7,7 +7,6 @@ import GoogleAnalytics from "@/components/google-analytics"
 import AnalyticsConsent from "@/components/analytics-consent"
 import { Suspense } from "react"
 import { AuthProvider } from "@/components/auth-context"
-import { parseTemplateDescriptionWithDates } from "@/lib/utils"
 
 export const revalidate = 300; // 5 minutes
 
@@ -38,26 +37,11 @@ const robotoMono = Roboto_Mono({
   variable: '--font-roboto-mono',
 })
 
-const profileDescription = parseTemplateDescriptionWithDates(
-  [
-    "I’m a CTO and software architect with {{devExperienceYears}}+ years in full-stack development (Go, Java, JS/TS) and {{manageExperienceYears}}+ leading and mentoring teams.",
-    "I designed an iGaming platform, built its verifiable RNG engine, and developed its game math.",
-    "At Emurgo, I led delivery of Cardano Spot in 5 months and the USDA stablecoin MVP in 4.",
-    "I built AY Outlet with one other developer, helped scale aboutyou.de to 150k requests/min, and worked on Oracle Opower’s rate engine.",
-    "I work across microservices, SSR, UI/UX, and blockchain infrastructure.",
-    "I run an Apex Fusion stake pool and contribute to Cardano tools.",
-  ].join(" ")
-)
-
 export const metadata: Metadata = {
-  title: {
-    default: "Alex | Senior Software Engineer & Engineering Leader",
-    template: "%s | Alex | Senior Software Engineer & Engineering Leader"
-  },
-  description: profileDescription,
+  title: "Alex Kobylinski | Engineering Lead & Software Architect",
   keywords: [
     "Senior Software Engineer",
-    "Engineering Leader",
+    "Engineering Lead",
     "CTO",
     "Software Architect",
     "iGaming Platform Architecture",
@@ -94,26 +78,6 @@ export const metadata: Metadata = {
   authors: [{ name: "Alex", url: "https://kblnsk.me/" }],
   alternates: {
     canonical: "https://kblnsk.me/",
-  },
-  openGraph: {
-    title: "Alex | Senior Software Engineer & Engineering Leader",
-    description: profileDescription,
-    type: "website",
-    url: "https://kblnsk.me/",
-    images: [
-      {
-        url: "https://kblnsk.me/seo_1200x630.webp",
-        width: 1200,
-        height: 630,
-        alt: "Alex Portfolio Logo",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Alex | Senior Software Engineer & Engineering Leader",
-    description: profileDescription,
-    images: ["https://kblnsk.me/seo_1200x630.webp"],
   },
 };
 
@@ -153,9 +117,10 @@ export default function RootLayout({
             forcedTheme="dark"
             disableTransitionOnChange
           >
-            <Suspense>
-              {children}
-              <AnalyticsConsent />
+            <Suspense>{children}</Suspense>
+            <AnalyticsConsent />
+            {/* Analytics reads search params. Keep its client rendering boundary off the CV. */}
+            <Suspense fallback={null}>
               <GoogleAnalytics GA_MEASUREMENT_ID={GA_MEASUREMENT_ID} />
             </Suspense>
           </ThemeProvider>

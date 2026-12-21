@@ -1,16 +1,20 @@
-import type {EssaySection} from "@/types/core";
-import {parseTextWithLinks} from "@/lib/render-utils";
+import type { EssaySection } from "@/types/core"
+import { parseTextWithLinks } from "@/lib/render-utils"
 
-interface Props {
-  description: EssaySection['description'];
-}
+type Props = Pick<EssaySection, "description" | "highlights">
 
-export function EssayDescription({description}: Props) {
-  if (!description) {
-    return null;
-  }
+export function EssayDescription({ description, highlights }: Props) {
+  if (!description && !highlights?.length) return null
 
   return (
-    <p className="text-sm text-gray-300 mt-1">{parseTextWithLinks(description)}</p>
+    <div className="mt-2 space-y-2 leading-relaxed text-gray-300">
+      {description && <p>{parseTextWithLinks(description)}</p>}
+      {highlights?.map(({ label, text }) => (
+        <p key={label ?? text}>
+          {label && <strong className="font-semibold text-white">{label}. </strong>}
+          {parseTextWithLinks(text)}
+        </p>
+      ))}
+    </div>
   )
 }

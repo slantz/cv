@@ -30,6 +30,7 @@ interface AboutSubTitle {
 }
 
 interface Language {
+  order: number;
   name: string;
   proficiency: string;
   level: 1 | 2 | 3 | 4 | 5;
@@ -81,7 +82,7 @@ export interface AboutSection {
   title: string;
   description: string;
   subtitle: AboutSubTitle;
-  achievements: Array<{text: string; icon?: AchievementIcon}>;
+  achievements: Array<{order: number; text: string; icon?: AchievementIcon}>;
   contact: Array<Contact>;
   languages: Array<Language>;
   skills: Array<Skill>;
@@ -127,21 +128,23 @@ export interface EssaySection {
 
   // description or the list of links
   description?: string;
+  highlights?: Array<{label?: string; text: string}>;
   links?: Array<Link>
 
   // badges
   keyProjects?: Array<string>;
 
-  order?: number;
+  order: number;
+}
+
+export interface CVSection extends SectionMeta {
+  id: "professional-experience" | "independent-projects" | "education" | "publications";
+  data: EssaySection[];
 }
 
 export interface CVData {
   about: AboutSection & SectionMeta;
-  education: SectionMeta & {data: Array<EssaySection>}
-  employment: SectionMeta & {data: Array<EssaySection>}
-  projects: SectionMeta & {data: Array<EssaySection>}
-  ownProjects: SectionMeta & {data: Array<EssaySection>}
-  publications: SectionMeta & {data: Array<EssaySection>}
+  sections: CVSection[];
 }
 
 export interface FirestoreContactMessage {

@@ -10,5 +10,5 @@ export function EssayHeadingMajorOrTitle({title, major}: Props) {
     return null;
   }
 
-  return <i className="text-sm text-gray-300"> — {title || major}</i>
+  return <i className="text-base text-gray-300"> — {title || major}</i>
 }

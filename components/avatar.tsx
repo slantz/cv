@@ -66,7 +66,7 @@ export function Avatar() {
 
 
   return (
-    <div ref={root} className="w-full md:w-1/2 flex justify-center md:justify-end">
+    <div ref={root} className="flex justify-center">
       <motion.div
         animate={{
           y: [0, -10, 0],
@@ -84,7 +84,7 @@ export function Avatar() {
             <div className="w-full h-full bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center text-5xl md:text-6xl font-bold text-white font-display relaitve">
               <Image
                 src="/avatar.webp"
-                alt="Alex1 stake pool logo"
+                alt="Illustrated portrait of Alex Kobylinski"
                 width={248}
                 height={248}
                 priority
