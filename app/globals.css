@@ -2,6 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Keep native disclosure behavior and let the content finish sliding closed. */
+@media (prefers-reduced-motion: no-preference) {
+  .cv-section::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 300ms ease, opacity 300ms ease, content-visibility 300ms allow-discrete;
+  }
+
+  .cv-section[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

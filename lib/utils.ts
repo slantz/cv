@@ -24,10 +24,10 @@ export const parseTemplateString = (
   })
 }
 
-export const parseTemplateDescriptionWithDates = (description: string) => {
+export const parseTemplateDescriptionWithDates = (description: string, year = new Date().getUTCFullYear()) => {
   return parseTemplateString(description, {
-    devExperienceYears: new Date().getFullYear() - new Date('2013').getFullYear(),
-    manageExperienceYears: new Date().getFullYear() - new Date('2019').getFullYear()
+    devExperienceYears: year - 2013,
+    manageExperienceYears: year - 2019
   })
 }
 

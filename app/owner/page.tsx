@@ -151,14 +151,14 @@ export default function AdminPage() {
 
           <div className="bg-gray-900 p-4 rounded border border-gray-700 font-mono text-sm overflow-x-auto">
             <pre>
-              {`cv-data/
+              {`cv-data-v2/
   ├── about/
   │   ├── title: string
   │   ├── description: string
   │   ├── subtitle: { major, duration, years }
-  │   ├── achievements: Array<{ text: string, icon?: string }>
+  │   ├── achievements: Array<{ order, text, icon? }>
   │   ├── contact: Array<{ title, type, value, tracking?, link? }>
-  │   ├── languages: Array<{ name, proficiency, level }>
+  │   ├── languages: Array<{ order, name, proficiency, level }>
   │   ├── skills: Array<{ key, order, level, details }>
   │   ├── social:
   │   │   ├── github: { link: { type, value, link }, tracking }
@@ -169,25 +169,22 @@ export default function AdminPage() {
   │   │   └── telegram: { ... }
   │   └── meta: { order, title, subtitle }
 
+  ├── professional-experience/
+  │   ├── meta: { order, title, subtitle }
+  │   └── data: Array<{ order, title, company, dates, description,
+  │                     highlights?: Array<{ label?, text }>, links?, keyProjects? }>
+
+  ├── independent-projects/
+  │   ├── meta: { order, title, subtitle }
+  │   └── data: Array<{ order, project, title?, description, highlights?, links?, keyProjects? }>
+
   ├── education/
   │   ├── meta: { order, title, subtitle }
-  │   └── data: Array<EssaySection>
-
-  ├── employment/
-  │   ├── meta: { order, title, subtitle }
-  │   └── data: Array<EssaySection>
-
-  ├── projects/
-  │   ├── meta: { order, title, subtitle }
-  │   └── data: Array<EssaySection>
-
-  ├── own-projects/
-  │   ├── meta: { order, title, subtitle }
-  │   └── data: Array<EssaySection>
+  │   └── data: Array<{ order, institution, major, dates, description? }>
 
   └── publications/
       ├── meta: { order, title, subtitle }
-      └── data: Array<EssaySection>
+      └── data: Array<{ order, platform, links }>
 
 contact-messages/
   ├── {messageId}/

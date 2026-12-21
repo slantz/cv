@@ -1,32 +1,28 @@
-import type {EssaySection} from "@/types/core";
-import {EssayHeadingDateRange} from "@/components/essay/essay-heading-date-range";
-import {EssayHeadingSubtitle} from "@/components/essay/essay-heading-subtitle";
-import {EssayHeadingTitle} from "@/components/essay/essay-heading-title";
+import type { EssaySection } from "@/types/core"
+import { EssayHeadingDateRange } from "@/components/essay/essay-heading-date-range"
+import { EssayHeadingSubtitle } from "@/components/essay/essay-heading-subtitle"
+import { EssayHeadingTitle } from "@/components/essay/essay-heading-title"
 
-interface Props {
-  essay: EssaySection;
-}
-
-export function EssayHeading({essay}: Props) {
+export function EssayHeading({ essay }: { essay: EssaySection }) {
+  const { company, title, institution, project, platform, location, major, projects, dates } = essay
   return (
-    <div className="flex justify-between items-center">
-      <div className="flex-1">
-        <h4 className="font-semibold text-cyan-400">
-          <EssayHeadingTitle
-            company={essay.company}
-            institution={essay.institution}
-            project={essay.project}
-            platform={essay.platform}
-          />
-          <EssayHeadingSubtitle
-            location={essay.location}
-            title={essay.title}
-            major={essay.major}
-            projects={essay.projects}
-          />
-        </h4>
-      </div>
-      <EssayHeadingDateRange dates={essay.dates} />
+    <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+      <h3 className="text-lg font-semibold text-cyan-400">
+        {company && title ? (
+          <>
+            {title}
+            <span className="block text-base font-normal italic text-gray-300 sm:inline">
+              <span className="hidden sm:inline"> — </span>{company}
+            </span>
+          </>
+        ) : (
+          <>
+            <EssayHeadingTitle company={company} institution={institution} project={project} platform={platform} />
+            <EssayHeadingSubtitle location={location} title={title} major={major} projects={projects} />
+          </>
+        )}
+      </h3>
+      <EssayHeadingDateRange dates={dates} />
     </div>
-  );
+  )
 }
